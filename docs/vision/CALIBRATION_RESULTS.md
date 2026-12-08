@@ -1,4 +1,4 @@
-# Calibration round 1: results (pack `calibration-v2-1`, 14 Nov 2026)
+# Calibration round 1: results (pack `calibration-v2-1`; final 8 Dec 2026)
 
 These are **real observations from three people** (the study lead and two outside raters) on CureAvo's own drawings. No store photos were used, and no model was involved.
 
@@ -10,60 +10,57 @@ Reproduce (needs the private raw exports in a local, git-ignored folder):
 npm run vision:calibration -- --labels data/vision-eval/labels/calibration-v2-1
 ```
 
-## Result: all gates pass (provisional; see the open question)
+## Final result (8 Dec 2026): three independent raters
 
-| Check | All 3 raters | Outside raters only (2) | Gate |
-| --- | --- | --- | --- |
-| Structure triplet agreement κ | 1.00 | 1.00 | ≥ 0.40 ✓ |
-| Overall-look triplet agreement κ | 0.87 | 1.00 (1 ambiguous item) | ≥ 0.40 ✓ |
-| 1–5 ratings α, structure / overall look | 0.71 / 0.60 | 0.53 / 0.44 | ≥ 0.60 for ratings to count |
-| Structure picks shape over colour | 100% | 100% | ≥ 80% ✓ |
-| Overall look notices a finish change | 100% | 100% | ≥ 80% ✓ |
-| Photography ignored (both questions) | 100% / 100% | 100% / 100% | ≥ 80% ✓ |
-| Contrast pairs rated the expected way | 100% | 100% | ≥ 70% ✓ |
-| Same answer for both on contrast questions | 73% | 70% | warn > 90% ✓ |
-| Attention checks | 100% each | 100% each | ≥ 90% ✓ |
-| Ambiguous judgments | 0 | 1 (c02, overall look) | ≤ 20% ✓ |
+**Raters:**
+- the study lead;
+- one outside rater (first session only; a repeat session by the same person is excluded);
+- a second outside rater who took the test alone.
+
+Per-person answers stay private. Below are group results only. The 14 Nov numbers, which counted the repeat session as a separate person, are superseded.
+
+| Check | Result | Gate |
+| --- | --- | --- |
+| Structure triplet agreement κ | **1.00** | ≥ 0.40 ✓ |
+| Overall-look triplet agreement κ | **0.56** | ≥ 0.40 ✓ |
+| 1–5 ratings α, structure / overall look | 0.60 / **0.32** | ≥ 0.60 for ratings to count. Overall-look ratings are **not** usable as a gate |
+| Structure picks shape over colour | 100% | ≥ 80% ✓ |
+| Overall look notices a finish change | 100% | ≥ 80% ✓ |
+| Photography ignored (both questions) | 100% / 100% | ≥ 80% ✓ |
+| Contrast pairs rated the expected way | 89% | ≥ 70% ✓ |
+| Same answer for both on contrast questions | 73% | warn > 90% ✓ |
+| Attention checks | all but one screen answered as expected | flagged (see below) |
+| Ambiguous judgments | 1 of 30 | ≤ 20% ✓ |
+
+**Attention-check flag (one screen).** On one "identical picture vs a different kind of furniture" screen, a rater answered "can't tell" instead of choosing the identical picture. Every other attention check and every judgment gate passed, so this reads as an unclear instruction, not inattention. **Decision:** keep all three raters. Next pack's instructions will add: *"If one option is the exact same picture, choose it."*
 
 ## What it tells us
 
-1. **People understood the two questions and kept them apart.**
-   - Structure followed shape every time.
-   - Overall look caught every finish change.
-   - Nobody was swayed by room vs white-background photos.
-2. **Colour really matters to the overall look.** When shape and colour pointed different ways, overall look went with the colour match about 37% of the time. That's large enough that a structure-only model would miss a real share of what appeals to people, which supports measuring both.
-3. **Finish leaks into "structure" a little.** On the two finish-only screens, both options were the same design, so "can't tell" was the expected structure answer. All three raters instead picked the option with the same finish. That's harmless here, but the next guideline should say: *"If two pieces differ only in colour or finish, the structure answer is Can't tell."*
-4. **1–5 ratings are the weakest part.**
-   - α is 0.71 and 0.60 with all three raters, but only 0.53 and 0.44 for the two outside raters alone.
-   - One rater gave both "only colour/finish differs" pairs the same rating on both questions.
-   - There were only three pairs, so this is thin evidence. Ratings stay **reported, not a gate**, as planned.
-5. **Two questions on one screen cost 1.44× one question**, not 2×, so the combined screen saves about 28%. This is based on only 3 one-question screens per kind, so treat it as indicative.
+1. **The structure question works:** perfect agreement among three independent people, and shape beat colour every time.
+2. **The overall-look question works, with more personal variation:** κ 0.56, as expected for taste. People agree on finishes and ignore photography, but differ on how much colour matters. Overall look followed colour over shape about 37% of the time.
+3. **The 1–5 overall-look ratings are too inconsistent between people** (α 0.32). Keep them as supporting information only. The triplets (pick the closer one) carry the evaluation.
+4. **Finish leaks into "structure" slightly.** Add to the guidelines: *"If two pieces differ only in colour or finish, structure is Can't tell."*
+5. **Two questions on one screen cost 1.41× one question** (indicative).
 
 ## Workload (measured; drawings are probably faster than real photos)
 
-Median time per screen: two-question triplet 11 s, two-question pair 18 s, same-thing check 5 s, attribute form 22 s.
+| Screen | Median time |
+| --- | --- |
+| Two-question triplet | 14 s |
+| Two-question pair | 22 s |
+| Same-thing check | 11 s |
+| Attribute form | **56 s** |
 
-| Plan | Minutes per rater | Sittings (≤45 min) |
-| --- | --- | --- |
-| Planned volumes (300 triplets, 250 pairs, 80 same, 200 attribute forms) | ~240 | 6 |
-| **Recommended:** 300 triplets, **150 pairs**, 80 same-thing, attributes split so **2 raters per product** (≈133 forms each) | **~178** | **4** |
+At the reduced plan (300 triplets, 150 pairs, 80 same-thing, about 134 attribute forms each), that is **about 5 hours per rater**, and the attribute forms are half of it.
 
-Recommendation:
-- Cut pairs to 150. They are the slowest screen and the least reliable.
-- Have each product's attributes done by 2 raters instead of 3.
-- Keep the triplets, which are the core measure and showed the strongest agreement.
-- Re-time with the real-photo calibration in Stage 2 (dev products only) before fixing the plan, because real photos take longer to read than simple drawings.
+**Before the real-image round:**
+- Cut the attribute form to 4–5 key fields (silhouette, visual weight, base, finish, wood tone).
+- Or describe 100 products instead of 200.
+- Then re-time on real photos.
 
-## Independence: resolved (8 Dec 2026)
+## Previous (14 Nov) numbers, superseded
 
-- **The two "outside" sessions were the same person** (confirmed by the study lead).
-- Round 1 therefore had only **two independent raters**, and the second session was a repeat, so the agreement figures above are overstated.
-- **Plan:**
-  - keep the study lead (R1) and that person's **first** session (R2);
-  - drop the repeat (R3);
-  - add one new independent rater (R4), who takes the same pack alone;
-  - re-run the report on R1 + R2 + R4.
-- Calibration is **not final** until then.
+They counted a repeat session as a second person, so agreement was overstated. For the record: structure κ 1.00, overall look κ 0.87, ratings α 0.71 / 0.60.
 
 ## Limits of this round
 
@@ -72,5 +69,5 @@ Recommendation:
   - **c08:** the "clear mismatch" shared the anchor's doors, rounding and colour.
   - **c17:** the attribute item was too small and thin to tell a plinth from a sled.
 
-  Two of the three raters said plinth, which was correct.
+  Most raters said plinth, which was correct.
 - These answers are about drawings only. They are never mixed with real-catalog labels and never used as model inputs.

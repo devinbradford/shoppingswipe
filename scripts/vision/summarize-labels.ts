@@ -4,7 +4,7 @@
  * question and dimension, median time per screen kind and the calibration report numbers.
  * No rater codes, no timestamps, no per-person answers or confidences.
  *
- *   npm run vision:summarize -- --labels <private folder> [--pack tools/annotate/packs/calibration-v2.json] [--out data/vision-eval/labels-summary/<pack id>.json]
+ *   npm run vision:summarize -- --labels <private folder> [--pack tools/annotate/packs/calibration-v2.json] [--out data/vision-eval/labels-summary/<pack id>.json] [--no-votes]
  *
  * Raw exports stay outside the repository (data/vision-eval/labels/ is git-ignored).
  */
@@ -54,11 +54,15 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[s.length >> 1]! : (s[s.length / 2 - 1]! + s[s.length / 2]!) / 2;
 };
 const r = analyseCalibration(pack, exports);
+// --no-votes: leave out per-question vote counts. Use it whenever some raters' raw answers are
+// already public (e.g. in git history), because subtracting them from the counts would reveal the
+// remaining raters' individual answers.
+const withVotes = !args.includes('--no-votes');
 const summary = {
   packId: pack.id,
   raters: exports.length,
-  note: 'De-identified summary. Raw exports (rater codes, timestamps, per-person answers) are kept privately and never committed.',
-  votes,
+  note: `De-identified summary. Raw exports (rater codes, timestamps, per-person answers) are kept privately and never committed.${withVotes ? '' : ' Per-question votes omitted so individual answers cannot be inferred.'}`,
+  ...(withVotes ? { votes } : {}),
   medianSecondsByScreen: Object.fromEntries([...times].sort().map(([k, v]) => [k, Math.round(median(v) / 100) / 10])),
   agreement: r.agreement,
   separation: r.separation,
