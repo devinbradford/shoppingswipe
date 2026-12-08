@@ -54,10 +54,16 @@ Recommendation:
 - Keep the triplets, which are the core measure and showed the strongest agreement.
 - Re-time with the real-photo calibration in Stage 2 (dev products only) before fixing the plan, because real photos take longer to read than simple drawings.
 
-## Open question before relying on these numbers
+## Independence: resolved (8 Dec 2026)
 
-- **Independence of the two outside raters (unconfirmed).** The session times suggest both outside sessions ran back to back on one device. That's fine **if they were two different people who answered alone, without seeing each other's screen or discussing answers.** Otherwise agreement is overstated, and round 1 counts as one outside rater.
-- A further independent rater may complete the calibration later. **Calibration is not final** until independence is confirmed and that check is done.
+- **The two "outside" sessions were the same person** (confirmed by the study lead).
+- Round 1 therefore had only **two independent raters**, and the second session was a repeat, so the agreement figures above are overstated.
+- **Plan:**
+  - keep the study lead (R1) and that person's **first** session (R2);
+  - drop the repeat (R3);
+  - add one new independent rater (R4), who takes the same pack alone;
+  - re-run the report on R1 + R2 + R4.
+- Calibration is **not final** until then.
 
 ## Limits of this round
 
